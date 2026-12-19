@@ -3,7 +3,7 @@
 Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.md)
 
 ## Phasen
-- [ ] 1 Gerüst
+- [x] 1 Gerüst — Tests grün (git-guard 52/52, skills-lint 0 Fehler), lokal installiert als `saos-skills@saos`, `/doctor prompt-audit` ohne Fehler
 - [ ] 2 Prompt-Übersetzer
 - [ ] 3 Modes + Core
 - [ ] 4 Ideen + Review
@@ -11,6 +11,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 - [ ] 6 Test + Abschluss
 
 ---
+
+## 2026-12-19 — chore(docs): Phase 1 abgeschlossen
+**Was:** `claude plugin marketplace add ~/dev/skills` + `claude plugin install saos-skills@saos` (liest live aus dem Repo). `/doctor prompt-audit`: keine Fehler in den neuen Skills. Die Hinweise betreffen globale CLAUDE.md und alte synced Skills (subwatcher sonnet-4-6, reviewsort Kunde P.), die der Umbau ersetzt. Der Audit markiert die Quellen-Zeilen als Ballast, sie bleiben aber, weil die Spec Quellen verlangt (offener Punkt).
+**Nicht gebaut:** keinen Lösch-Guard für `rm`/`mv` auf Backup-Pfade (Audit-Vorschlag, nicht in der Spec).
 
 ## 2026-12-19 — feat(principles): fünf Prinzipien + skills-lint
 **Was:** beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context (je ≤ 30 Zeilen, `user-invocable: false`, Quellen am Ende). `tests/skills-lint.sh` prüft die Handoff-Regeln maschinell: Länge, quotierte Description, Name = Ordner, Frontmatter je Kategorie, plugin.json ↔ Ordner, Tiefe ≤ 1.
