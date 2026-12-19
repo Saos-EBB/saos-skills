@@ -1,52 +1,59 @@
 # saos-skills
 
-Saos' Claude-Code-Plugin: 26 Skills in 7 Kategorien und ein `git-guard`-Hook, der Push auf main,
-Force, Merge und `git add -A` hart blockt. Status: aktiv.
+**English** · [Deutsch](README.de.md)
 
-## Installieren
+My own Claude Code plugin: 26 skills in 7 categories and a `git-guard` hook that hard-blocks pushes to main,
+force pushes, merges and `git add -A`. Status: active, I use it every day.
+
+- **Why:** Agents are fast but sloppy by default: "done" without proof, over-building, pushing to `main`, burning tokens. I wanted rules that fire on their own instead of me repeating them.
+- **What I built:** principles that trigger automatically, per-session modes (including a night mode for `/loop`), core skills for commit/PR/TDD, pipelines (`ship`, `routine`, `repo-setup`), review skills and a prompt translator with my own glossary. My 14 older single skills live in `_alt/`; everything here was rebuilt from them.
+- **The hard part:** text rules get ignored. What really matters (no push to `main`, no `git add -A`, no force, no merge) is now enforced by a hook with 60 tests. On top of that, `/loop` does not run skills marked `disable-model-invocation`, so `ship` and `routine` had to be built differently (see `docs/decisions.md`).
+- **Next:** more real night runs with `batmanmode`, and English versions of the skills where needed.
+
+The skills themselves are written in German; each `description` says what it does and when it fires.
+
+## Install
 ```bash
-claude plugin marketplace add Saos-EBB/skills     # oder lokal: ~/dev/skills
+claude plugin marketplace add Saos-EBB/saos-skills     # or locally: path to your clone
 claude plugin install saos-skills@saos
 ```
-Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && bash tests/git-guard.test.sh && bash tests/modes-badge.test.sh`.
+Skills are then called `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && bash tests/git-guard.test.sh && bash tests/modes-badge.test.sh`.
 
-## Kategorien
-| Kategorie | Skills | Aufruf |
+## Categories
+| Category | Skills | Invoked by |
 |---|---|---|
-| principles | beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context | nur vom Modell |
-| modes | workmode, designmode, docmode, budgetmode, batmanmode | nur von dir (`/…`) |
-| core | commit, readmes, tdd, verify, pr | beide |
-| pipelines | ship, routine, repo-setup | ship/routine beide (für `/loop`), repo-setup nur von dir |
-| ideas | grill, brainstorm, notesort | beide |
-| prompt | prompt (+ Glossar) | nur von dir |
-| review | code-review, blast-radius, reviewsort, sec | beide |
+| principles | beleg (proof), yagni-leiter, fix-root-causes, encode-lessons, lean-context | model only |
+| modes | workmode, designmode, docmode, budgetmode, batmanmode | you only (`/…`) |
+| core | commit, readmes, tdd, verify, pr | both |
+| pipelines | ship, routine, repo-setup | ship/routine both (for `/loop`), repo-setup you only |
+| ideas | grill, brainstorm, notesort | both |
+| prompt | prompt (+ glossary) | you only |
+| review | code-review, blast-radius, reviewsort, sec | both |
 
-## Aufbau
-| Pfad | Inhalt |
+## Layout
+| Path | Content |
 |---|---|
-| `.claude-plugin/` | `plugin.json` (Skill-Liste) und `marketplace.json` (Marketplace `saos`) |
-| `skills/<kategorie>/<name>/SKILL.md` | die Skills, Details in `references/` und `playbooks/` daneben |
-| `hooks/git-guard.sh` | PreToolUse-Hook, blockt gefährliche git/gh-Befehle |
-| `statusline/modes-badge.sh` | Statusline mit Mode-Badges und Token-Zählern |
-| `tests/` | Lint für alle SKILL.md, Tests für Hook und Statusline |
-| `docs/` | Build-Log, Entscheidungen, Handoff, Audit, batman-Berichte |
-| `_alt/` | alte Einzel-Skills vor dem Umbau, nur zum Nachlesen |
-| `*.skill` | Original-Pakete von batmanmode und workmode, aus denen die Fassungen hier gebaut sind |
+| `.claude-plugin/` | `plugin.json` (skill list) and `marketplace.json` (marketplace `saos`) |
+| `skills/<category>/<name>/SKILL.md` | the skills, details in `references/` and `playbooks/` next to them |
+| `hooks/git-guard.sh` | PreToolUse hook that blocks dangerous git/gh commands |
+| `statusline/modes-badge.sh` | status line with mode badges and token counters |
+| `tests/` | lint for every SKILL.md, tests for hook and status line |
+| `docs/` | build log, decision log, audit, batman report |
+| `_alt/` | the old single skills before the rebuild, for reference only |
 
-## Manuelle Schritte
-1. **Statusline** (links Mode-Badges + `[Modell]`, rechts `ctx 84k/200k 42% · Σ 1.2M`) in `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "<plugin-pfad>/statusline/modes-badge.sh"}`.
-   Pfad: `claude plugin list` → „Read from“. Bestehende Statusline nicht ersetzen, sondern den `add`-Teil übernehmen.
-2. **Subagent-Modell hart begrenzen** (budgetmode ist nur eine Prompt-Regel): in `~/.claude/settings.json` unter `env`
-   `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` und `"CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"`. Achtung: FORCE setzt **jeden**
-   Subagent auf dieses eine Modell, also auch Lese-Agents ([Docs](https://code.claude.com/docs/en/sub-agents.md)).
-3. **GitHub-Action** (nach `repo-setup`): pro Repo Secret `CLAUDE_CODE_OAUTH_TOKEN` anlegen (`claude setup-token`).
-4. **batmanmode** (Nacht): `cp <plugin-pfad>/skills/modes/batmanmode/scripts/batman ~/.local/bin/ && chmod +x ~/.local/bin/batman`.
-   Start im Repo mit `batman`, dann `/saos-skills:batmanmode`, dann `/loop`.
-5. **Unbeaufsichtigte Läufe** (`/loop` mit ship/routine, nachts): in `~/.claude/settings.json`
-   `"permissions": {"denyInsteadOfPrompting": true}`. Sonst kann ein Freigabe-Dialog die Nacht blockieren.
-   Bestehende `permissions`-Keys behalten ([Settings-Referenz](https://code.claude.com/docs/en/settings-reference.md)).
-6. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
+## Manual steps
+1. **Status line:** in `~/.claude/settings.json` set `"statusLine": {"type": "command", "command": "<plugin-path>/statusline/modes-badge.sh"}` (path: `claude plugin list` → "Read from").
+2. **Hard cap for subagent models** (budgetmode is only a prompt rule): `CLAUDE_CODE_SUBAGENT_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` under `env` ([docs](https://code.claude.com/docs/en/sub-agents.md)).
+3. **GitHub Action** (after `repo-setup`): add the secret `CLAUDE_CODE_OAUTH_TOKEN` per repo (`claude setup-token`).
+4. **batmanmode:** copy `skills/modes/batmanmode/scripts/batman` to `~/.local/bin/`, start it in the repo, then `/saos-skills:batmanmode`, then `/loop`.
+5. **Unattended runs:** `"permissions": {"denyInsteadOfPrompting": true}` so no approval dialog blocks the night ([settings reference](https://code.claude.com/docs/en/settings-reference.md)).
 
-## Mehr
-- [AGENTS.md](AGENTS.md) für Agents · [docs/build-log.md](docs/build-log.md) · [docs/decisions.md](docs/decisions.md)
-- Herkunft und Quellen: [docs/handoff.md](docs/handoff.md), [docs/audit-2026-12.md](docs/audit-2026-12.md), alte Fassungen in [_alt/](_alt/)
+## More
+- [AGENTS.md](AGENTS.md) for agents · [docs/build-log.md](docs/build-log.md) · [docs/decisions.md](docs/decisions.md)
+- Sources: [docs/audit-2026-12.md](docs/audit-2026-12.md) (comparison with popular skill collections), old versions in [_alt/](_alt/)
+
+## How it was made
+Built with Claude Code as a helper. I decide, review and test every rule.
+
+## License
+MIT, see [LICENSE](LICENSE).

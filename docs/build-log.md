@@ -12,6 +12,10 @@ Hintergrund: [audit-2026-12.md](audit-2026-12.md) · Entscheidungen: [decisions.
 
 ---
 
+## 2026-12-19 — docs: README EN/DE und MIT-Lizenz für die Public-Fassung
+**Was:** `README.md` jetzt Englisch, `README.de.md` Deutsch, beide mit Warum / Gebaut / Schwierig / Als Nächstes und KI-Satz. `LICENSE` MIT.
+**Nicht gebaut:** keine Übersetzung der Skills selbst, keine Screenshots.
+
 ## 2026-12-19 — chore: Links auf das öffentliche Repo saos-skills
 **Was:** `plugin.json`, die Marketplace-Vorlage in repo-setup und die Doku-Links zeigen auf `Saos-EBB/saos-skills`. Die interne Spec `docs/handoff.md` und die Original-`.skill`-Pakete sind in der Public-Fassung nicht enthalten, die Links darauf sind raus.
 **Nicht gebaut:** Quellenangaben wie „Vorlage batmanmode.skill“ bleiben stehen (Herkunft, kein Link).
