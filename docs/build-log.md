@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(statusline): Token-Zähler rechts (Kontext + Session-Summe)
+**Was:** Links stehen die Mode-Badges und `[Modell] Projekt`, rechts bündig (über `$COLUMNS` − 4 laut Statusline-Docs) `ctx <in>/<fenster> <%> · Σ <session>`. ctx stammt aus `context_window.*`. Σ summiert input + cache-write + output aus dem Transcript, je `message.id` einmal (dieselbe Antwort steht bis zu 4-mal drin), ohne Cache-Lesen. Inkrementell über einen Cache in `$TMPDIR`. Gegenprobe am echten Transcript: 491.715 = Referenz. Tests 9/9. `~/.claude/settings.json` zeigt jetzt auf dieses Script (vorher das alte synced workmode-badge).
+**Nicht gebaut:** keine Subagent-Tokens (eigene Transcripts), keine Kosten in $, kein jq.
+
 ## 2026-12-19 — feat(prompt): Glossar um jz, nen, ne/nö, OOP, „check ob neu“
 **Was:** Fünf neue Kurzwörter von Saos. Bei „OOP“ sind Go-Lösungen ausgeschlossen. „check ob neu“ bedeutet: Infos älter als 4 Monate online prüfen und das Stand-Datum nennen. „ne/nö“ am Satzanfang verwirft den vorigen Vorschlag.
 **Nicht gebaut:** keine Sonderlogik im prompt-Skill, das Glossar greift über die bestehende Regel.

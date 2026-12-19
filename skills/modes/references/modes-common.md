@@ -26,5 +26,5 @@ Modes stapeln sich, jeder hat seine eigene State-Datei. Wer welche Datei schreib
 - budgetmode → schreibt keine Doku
 
 ## Badge
-`statusline/modes-badge.sh` im Plugin zeigt aktive Modes farbig: workmode grün, designmode lila,
-docmode blau, budgetmode gelb. Einrichtung: README des Plugins, Abschnitt „Manuelle Schritte“.
+`statusline/modes-badge.sh` im Plugin zeigt aktive Modes farbig vor dem Modellnamen: workmode grün,
+designmode lila, docmode blau, budgetmode gelb. Rechts: Kontext-Tokens und Session-Summe Σ. Einrichtung: README des Plugins, Abschnitt „Manuelle Schritte“.

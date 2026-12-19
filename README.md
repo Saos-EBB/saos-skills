@@ -22,7 +22,7 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
 | review | code-review, blast-radius, reviewsort, sec | beide |
 
 ## Manuelle Schritte
-1. **Mode-Badge** in `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "<plugin-pfad>/statusline/modes-badge.sh"}`.
+1. **Statusline** (links Mode-Badges + `[Modell]`, rechts `ctx 84k/200k 42% · Σ 1.2M`) in `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "<plugin-pfad>/statusline/modes-badge.sh"}`.
    Pfad: `claude plugin list` → „Read from“. Bestehende Statusline nicht ersetzen, sondern den `add`-Teil übernehmen.
 2. **Subagent-Modell hart begrenzen** (budgetmode ist nur eine Prompt-Regel): in `~/.claude/settings.json` unter `env`
    `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` und `"CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"`. Achtung: FORCE setzt **jeden**
