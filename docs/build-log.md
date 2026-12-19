@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(modes): workmode, designmode, docmode, budgetmode + ein Badge
+**Was:** Die vier Modes teilen sich `skills/modes/references/modes-common.md` (Schalter, Dauer, Stapeln, .gitignore). workmode nimmt safe-steps auf, verweist bei YAGNI auf `yagni-leiter` und staged nur gezielt. Den Push stoppt jetzt der Hook. budgetmode ersetzt subwatcher mit Haiku/Sonnet 5.5, die harte Env-Grenze ist ein manueller Schritt. `statusline/modes-badge.sh` zeigt alle vier Modes farbig, getestet mit 5 Fällen.
+**Nicht gebaut:** kein SessionStart-Hook zum Auto-Laden (in `_alt/workmode` begründet verworfen), keine Env-Variable gesetzt, `docs/design.md` und `overview.md` nur als Vorlage.
+
 ## 2026-12-19 — feat(prompt): Prompt-Übersetzer mit Glossar
 **Was:** `/saos-skills:prompt <kurztext>` wendet `glossary.md` an, stellt höchstens 3 Fragen oder markiert Annahmen und gibt Ziel · Kontext · Schritte · Grenzen · Fertig-wenn aus. Korrekturen fragen „ins Glossar?“. Glossar-Startwerte stammen aus `_alt/*`, dazu die Lösch-Mehrdeutigkeiten aus der globalen CLAUDE.md als Pflichtfragen. Getestet: 3/3 Beispiele per `claude -p` (Fall „das alte backup weg“ fragt nur nach und liefert keinen Prompt).
 **Nicht gebaut:** keine Ausführung des erzeugten Prompts, kein Speichern von Prompt-Historie, keine automatischen Tests (Ausgabe ist LLM-Text, Prüfung per Checkliste).

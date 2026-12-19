@@ -20,6 +20,10 @@
     "./skills/principles/fix-root-causes",
     "./skills/principles/encode-lessons",
     "./skills/principles/lean-context",
-    "./skills/prompt/prompt"
+    "./skills/prompt/prompt",
+    "./skills/modes/workmode",
+    "./skills/modes/designmode",
+    "./skills/modes/docmode",
+    "./skills/modes/budgetmode"
   ]
 }
