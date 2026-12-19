@@ -13,7 +13,11 @@ argument-hint: "[repo-namen…]"
   **Bestätigen lassen**, erst dann los. Nicht geklont → in `~/dev/<name>` klonen, nachdem Saos bestätigt hat.
 
 ## 2. Pro Repo
-Arbeitsbaum dreckig → Repo überspringen, melden. Sonst vom aktuellen Default-Branch:
+Arbeitsbaum dreckig → Repo überspringen, melden.
+**Public-Check zuerst:** `gh repo view --json visibility` + `git check-ignore AGENTS.md CLAUDE.md .claude/`.
+Public oder Agent-Dateien ignoriert → Punkte 1 (nur AGENTS.md), 3 und 4 (nur Skill) **lokal** anlegen,
+nicht committen, und vorher fragen. Grund: README bleibt dann unverändert (kuratiert).
+Sonst vom aktuellen Default-Branch:
 `git switch -c chore/repo-setup`. Pro Punkt ein Commit, gezielt gestaged:
 
 1. **README + AGENTS.md:** Rufe das Skill-Tool mit `readmes` auf, Modus `init`, nur dieses Repo.

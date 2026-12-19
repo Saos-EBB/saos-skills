@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — fix(repo-setup): Public-Check vor Agent-Dateien (Phase 6.1 auf JoBBoT)
+**Was:** repo-setup lief auf JoBBoT → [PR #6](https://github.com/Saos-EBB/JoBBoT/pull/6) mit issue-tracker.md, 4 Labels, feature-map.md und claude.yml. Dabei kam ein Konflikt hoch: JoBBoT ist public, und AGENTS.md/CLAUDE.md/.claude/ sind dort seit 29c0f80 bewusst gitignored. Saos entschied „nur öffentlich-taugliche Teile“. AGENTS.md und `verify-jobbot` liegen nur lokal. Die Lektion steht jetzt in repo-setup (encode-lessons Stufe 1) und in `docs/decisions.md`.
+**Nicht gebaut:** keinen automatischen Public-Modus ohne Rückfrage, die README von JoBBoT wurde nicht umgebaut (777 Zeilen, kuratiert).
+
 ## 2026-12-19 — feat(pipelines): ship, routine, repo-setup
 **Was:** `ship` schätzt in Schritt 0 die Größe und wählt den Weg (trivial / eine Session / Epic, bei Risiko oder Unklarheit eine Stufe höher, nach BMAD-Paths). Die Wahl landet in decisions.md. Ein fremdes Ziel wird als Issue abgespalten. Ende ist immer „built“, merged nie. Playbooks: wege, voller-weg (Spec-Kommentar, Sub-Issues mit `--parent`/`--blocked-by`), babysit (Konflikte → Threads → CI, ein Flaky-Retry, kein Rebase/Force). `routine` fasst sec daily + sonntags update-tec + update-sync check in einem Playbook zusammen und läuft unbeaufsichtigt ohne Rückfragen. `repo-setup` legt pro Repo Branch + PR an: readmes, issue-tracker.md + Labels, settings.json (extraKnownMarketplaces + enabledPlugins), `verify-<repo>` + feature-map, claude.yml (@claude + offizielles code-review-Plugin, OAuth-Token-Secret manuell).
 **Nicht gebaut:** keine Cron-Einrichtung für routine (Aufruf per /routine oder /schedule), kein eigenes saos-Plugin im Action-Runner (Repo privat), kein update-sync `sync`/`init` in der Routine.
