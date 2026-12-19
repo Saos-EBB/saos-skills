@@ -14,5 +14,11 @@
     "review",
     "tdd"
   ],
-  "skills": []
+  "skills": [
+    "./skills/principles/beleg",
+    "./skills/principles/yagni-leiter",
+    "./skills/principles/fix-root-causes",
+    "./skills/principles/encode-lessons",
+    "./skills/principles/lean-context"
+  ]
 }

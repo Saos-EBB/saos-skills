@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(principles): fünf Prinzipien + skills-lint
+**Was:** beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context (je ≤ 30 Zeilen, `user-invocable: false`, Quellen am Ende). `tests/skills-lint.sh` prüft die Handoff-Regeln maschinell: Länge, quotierte Description, Name = Ordner, Frontmatter je Kategorie, plugin.json ↔ Ordner, Tiefe ≤ 1.
+**Nicht gebaut:** keine Levels (ponytail lite/ultra), keine Beispieldateien in `references/`.
+
 ## 2026-12-19 — feat(hooks): git-guard als PreToolUse-Hook mit 52 Testfällen
 **Was:** „Kein Push auf main“ und „kein `git add -A`“ standen bisher nur als Text in den Skills. Das setzt jetzt ein Hook durch ([Hooks-Docs](https://code.claude.com/docs/en/hooks.md): Exit 2 blockt, stderr ist der Grund). Er parst JSON ohne jq, zerlegt den Befehl quote-bewusst, überspringt Heredoc-Körper (Commit-Texte) und erkennt `git -C`, `cd x &&`, `sudo`, `bash -c`. Pococks git-guardrails waren genau daran gescheitert (#301, #898). `update.logs` darf auf main pushen, aber nicht forcen. Zusätzlich geblockt: `--all`/`--mirror` und `+refspec`, weil die main bzw. force durch die Hintertür sind.
 **Nicht gebaut:** keine Analyse von `$(…)`-Subshells außerhalb von Quotes, keine Config-Datei für Ausnahmen (nur update.logs fest), `git merge --abort` bleibt erlaubt.
