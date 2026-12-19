@@ -4,13 +4,17 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ## Phasen
 - [x] 1 Gerüst — Tests grün (git-guard 52/52, skills-lint 0 Fehler), lokal installiert als `saos-skills@saos`, `/doctor prompt-audit` ohne Fehler
-- [ ] 2 Prompt-Übersetzer
+- [x] 2 Prompt-Übersetzer — skills-lint grün, 3/3 Beispiele aus `tests/prompt-examples.md` per `claude -p` bestanden
 - [ ] 3 Modes + Core
 - [ ] 4 Ideen + Review
 - [ ] 5 Pipelines
 - [ ] 6 Test + Abschluss
 
 ---
+
+## 2026-12-19 — feat(prompt): Prompt-Übersetzer mit Glossar
+**Was:** `/saos-skills:prompt <kurztext>` wendet `glossary.md` an, stellt höchstens 3 Fragen oder markiert Annahmen und gibt Ziel · Kontext · Schritte · Grenzen · Fertig-wenn aus. Korrekturen fragen „ins Glossar?“. Glossar-Startwerte stammen aus `_alt/*`, dazu die Lösch-Mehrdeutigkeiten aus der globalen CLAUDE.md als Pflichtfragen. Getestet: 3/3 Beispiele per `claude -p` (Fall „das alte backup weg“ fragt nur nach und liefert keinen Prompt).
+**Nicht gebaut:** keine Ausführung des erzeugten Prompts, kein Speichern von Prompt-Historie, keine automatischen Tests (Ausgabe ist LLM-Text, Prüfung per Checkliste).
 
 ## 2026-12-19 — chore(docs): Phase 1 abgeschlossen
 **Was:** `claude plugin marketplace add ~/dev/skills` + `claude plugin install saos-skills@saos` (liest live aus dem Repo). `/doctor prompt-audit`: keine Fehler in den neuen Skills. Die Hinweise betreffen globale CLAUDE.md und alte synced Skills (subwatcher sonnet-4-6, reviewsort Kunde P.), die der Umbau ersetzt. Der Audit markiert die Quellen-Zeilen als Ballast, sie bleiben aber, weil die Spec Quellen verlangt (offener Punkt).
