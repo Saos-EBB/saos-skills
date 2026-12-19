@@ -32,6 +32,10 @@
     "./skills/core/pr",
     "./skills/ideas/grill",
     "./skills/ideas/brainstorm",
-    "./skills/ideas/notesort"
+    "./skills/ideas/notesort",
+    "./skills/review/code-review",
+    "./skills/review/blast-radius",
+    "./skills/review/reviewsort",
+    "./skills/review/sec"
   ]
 }

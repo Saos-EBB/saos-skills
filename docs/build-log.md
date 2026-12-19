@@ -6,11 +6,15 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 - [x] 1 Gerüst — Tests grün (git-guard 52/52, skills-lint 0 Fehler), lokal installiert als `saos-skills@saos`, `/doctor prompt-audit` ohne Fehler
 - [x] 2 Prompt-Übersetzer — skills-lint grün, 3/3 Beispiele aus `tests/prompt-examples.md` per `claude -p` bestanden
 - [x] 3 Modes + Core — skills-lint 15/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔, `plugin details` listet 15 Skills + Hook
-- [ ] 4 Ideen + Review
+- [x] 4 Ideen + Review — skills-lint 22/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔
 - [ ] 5 Pipelines
 - [ ] 6 Test + Abschluss
 
 ---
+
+## 2026-12-19 — feat(review): code-review, blast-radius, reviewsort, sec
+**Was:** `code-review` startet zwei frische Subagents parallel (Standards/Bugs/Security sowie Spec), dazu kommt „was kann weg“. Briefs in `references/briefs.md`, der Reviewer hat den Code nie geschrieben. `blast-radius` sucht Caller per grep, geht dorthin, wo grep aufhört, und belegt die tragende Annahme durch Ausführen (Stufen 1–5). `reviewsort` erkennt den Stack aus dem Repo, die Projekt-Regeln sind verallgemeinert. `sec` ist ohne govulncheck, die Modi liegen in `references/`. Push nur auf den `sec/`-Branch und update.logs/main, genau wie der Hook es erlaubt. Zurücksetzen per `git restore` statt `reset --hard`.
+**Nicht gebaut:** kein Multi-Model-„arena“ aus pstack, keine eigene Smell-Datei (steht im Brief).
 
 ## 2026-12-19 — feat(ideas): grill mit Decision-Log, brainstorm, notesort
 **Was:** `grill` bleibt so hart wie `_alt/grill` (Taktiken in `references/angriff.md`) und schreibt jetzt laufend `docs/decisions.md` (`Datum | Entscheidung | Grund | Quelle`, neu oben, nie löschen, Änderung = neue Zeile mit Verweis, nach BMAD `.decision-log`) und `docs/glossary.md` (Pocock grill-with-docs). `brainstorm` liest decisions.md zuerst, macht 3 echt verschiedene Varianten mit Aufwand, hält die Wahl fest und übergibt an grill. `notesort` leitet die Kategorien aus dem Inhalt ab statt aus der Kunde P.-Liste.
