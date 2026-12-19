@@ -7,10 +7,14 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 - [x] 2 Prompt-Übersetzer — skills-lint grün, 3/3 Beispiele aus `tests/prompt-examples.md` per `claude -p` bestanden
 - [x] 3 Modes + Core — skills-lint 15/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔, `plugin details` listet 15 Skills + Hook
 - [x] 4 Ideen + Review — skills-lint 22/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔
-- [ ] 5 Pipelines
+- [x] 5 Pipelines — skills-lint 25/0, git-guard 52/52, modes-badge 5/5, YAML/JSON-Vorlagen parsen, gh-Flags gegen gh 2.104 geprüft
 - [ ] 6 Test + Abschluss
 
 ---
+
+## 2026-12-19 — feat(pipelines): ship, routine, repo-setup
+**Was:** `ship` schätzt in Schritt 0 die Größe und wählt den Weg (trivial / eine Session / Epic, bei Risiko oder Unklarheit eine Stufe höher, nach BMAD-Paths). Die Wahl landet in decisions.md. Ein fremdes Ziel wird als Issue abgespalten. Ende ist immer „built“, merged nie. Playbooks: wege, voller-weg (Spec-Kommentar, Sub-Issues mit `--parent`/`--blocked-by`), babysit (Konflikte → Threads → CI, ein Flaky-Retry, kein Rebase/Force). `routine` fasst sec daily + sonntags update-tec + update-sync check in einem Playbook zusammen und läuft unbeaufsichtigt ohne Rückfragen. `repo-setup` legt pro Repo Branch + PR an: readmes, issue-tracker.md + Labels, settings.json (extraKnownMarketplaces + enabledPlugins), `verify-<repo>` + feature-map, claude.yml (@claude + offizielles code-review-Plugin, OAuth-Token-Secret manuell).
+**Nicht gebaut:** keine Cron-Einrichtung für routine (Aufruf per /routine oder /schedule), kein eigenes saos-Plugin im Action-Runner (Repo privat), kein update-sync `sync`/`init` in der Routine.
 
 ## 2026-12-19 — feat(review): code-review, blast-radius, reviewsort, sec
 **Was:** `code-review` startet zwei frische Subagents parallel (Standards/Bugs/Security sowie Spec), dazu kommt „was kann weg“. Briefs in `references/briefs.md`, der Reviewer hat den Code nie geschrieben. `blast-radius` sucht Caller per grep, geht dorthin, wo grep aufhört, und belegt die tragende Annahme durch Ausführen (Stufen 1–5). `reviewsort` erkennt den Stack aus dem Repo, die Projekt-Regeln sind verallgemeinert. `sec` ist ohne govulncheck, die Modi liegen in `references/`. Push nur auf den `sec/`-Branch und update.logs/main, genau wie der Hook es erlaubt. Zurücksetzen per `git restore` statt `reset --hard`.

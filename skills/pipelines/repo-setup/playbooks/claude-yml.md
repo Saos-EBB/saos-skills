@@ -1,0 +1,59 @@
+# .github/workflows/claude.yml
+
+Quelle: Actions-Docs (https://code.claude.com/docs/en/github-actions.md), Abschnitte „Respond to
+@claude mentions“ und „Run a skill“ (PR-Review mit dem offiziellen `code-review`-Plugin).
+Auth per Abo-Token: `claude_code_oauth_token` statt `anthropic_api_key`.
+
+```yaml
+name: Claude
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+jobs:
+  mention:
+    if: github.event_name != 'pull_request' && contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
+          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+```
+
+- Ohne Secret schlagen beide Jobs fehl. Das ist erwartet, bis Saos `CLAUDE_CODE_OAUTH_TOKEN` anlegt.
+- Bei öffentlichen Repos bekommen PRs aus Forks keine Secrets. Review läuft nur für Branches im selben Repo.
+- Das eigene `saos-skills`-Plugin wird hier **nicht** geladen: das Repo ist privat, der Runner käme
+  ohne extra Token nicht ran.

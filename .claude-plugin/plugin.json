@@ -36,6 +36,9 @@
     "./skills/review/code-review",
     "./skills/review/blast-radius",
     "./skills/review/reviewsort",
-    "./skills/review/sec"
+    "./skills/review/sec",
+    "./skills/pipelines/ship",
+    "./skills/pipelines/routine",
+    "./skills/pipelines/repo-setup"
   ]
 }
