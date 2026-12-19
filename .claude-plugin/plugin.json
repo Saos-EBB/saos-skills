@@ -24,6 +24,11 @@
     "./skills/modes/workmode",
     "./skills/modes/designmode",
     "./skills/modes/docmode",
-    "./skills/modes/budgetmode"
+    "./skills/modes/budgetmode",
+    "./skills/core/commit",
+    "./skills/core/readmes",
+    "./skills/core/tdd",
+    "./skills/core/verify",
+    "./skills/core/pr"
   ]
 }

@@ -5,12 +5,16 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 ## Phasen
 - [x] 1 Gerüst — Tests grün (git-guard 52/52, skills-lint 0 Fehler), lokal installiert als `saos-skills@saos`, `/doctor prompt-audit` ohne Fehler
 - [x] 2 Prompt-Übersetzer — skills-lint grün, 3/3 Beispiele aus `tests/prompt-examples.md` per `claude -p` bestanden
-- [ ] 3 Modes + Core
+- [x] 3 Modes + Core — skills-lint 15/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔, `plugin details` listet 15 Skills + Hook
 - [ ] 4 Ideen + Review
 - [ ] 5 Pipelines
 - [ ] 6 Test + Abschluss
 
 ---
+
+## 2026-12-19 — feat(core): commit, readmes, tdd, verify, pr
+**Was:** `commit` triggert nur noch auf /commit und „commite“, schreibt keinen README-Changelog mehr und staged gezielt mit Diff-Vorschau. `readmes` hat die korrigierte AGENTS.md-Regel (nativ ohne CLAUDE.md, sonst `@AGENTS.md`, laut Memory-Docs). Neu sind `tdd` (red → green → refactor, ein Verhalten pro Zyklus), `verify` (Tests/Build/Lint + echt ausführen, stützt sich auf `beleg`) und `pr` (Tan-Format, unter 40 Zeilen, merged nie).
+**Nicht gebaut:** keine Seam-Bestätigung als Pflicht-Rückfrage in `tdd` (nur bei Unklarheit), kein PR-Template-File im Repo.
 
 ## 2026-12-19 — feat(modes): workmode, designmode, docmode, budgetmode + ein Badge
 **Was:** Die vier Modes teilen sich `skills/modes/references/modes-common.md` (Schalter, Dauer, Stapeln, .gitignore). workmode nimmt safe-steps auf, verweist bei YAGNI auf `yagni-leiter` und staged nur gezielt. Den Push stoppt jetzt der Hook. budgetmode ersetzt subwatcher mit Haiku/Sonnet 5.5, die harte Env-Grenze ist ein manueller Schritt. `statusline/modes-badge.sh` zeigt alle vier Modes farbig, getestet mit 5 Fällen.
