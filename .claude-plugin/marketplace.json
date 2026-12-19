@@ -9,10 +9,14 @@
     {
       "name": "saos-skills",
       "source": "./",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "description": "Prinzipien, Modes, Commit/PR/TDD, Ideen, Review, Pipelines und Git-Guard-Hook.",
       "category": "engineering",
-      "keywords": ["skills", "workflow", "git-guard"]
+      "keywords": [
+        "skills",
+        "workflow",
+        "git-guard"
+      ]
     }
   ]
 }

@@ -8,9 +8,13 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 - [x] 3 Modes + Core — skills-lint 15/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔, `plugin details` listet 15 Skills + Hook
 - [x] 4 Ideen + Review — skills-lint 22/0, git-guard 52/52, modes-badge 5/5, `claude plugin validate` ✔
 - [x] 5 Pipelines — skills-lint 25/0, git-guard 52/52, modes-badge 5/5, YAML/JSON-Vorlagen parsen, gh-Flags gegen gh 2.104 geprüft
-- [ ] 6 Test + Abschluss
+- [x] 6 Test + Abschluss — skills-lint 25/0, git-guard 52/52, modes-badge 5/5 (skills-lint.test 5/5 liegt in PR #2), alle SKILL.md ≤ 52 Zeilen (principles ≤ 29), `/doctor prompt-audit skills/` → Funde gefixt bzw. begründet offen, repo-setup → JoBBoT PR #6, ship-Probelauf → PR #2
 
 ---
+
+## 2026-12-19 — chore(release): 1.0.0, README und AGENTS.md
+**Was:** Version 1.0.0 in plugin.json und marketplace.json. README passt auf einen Bildschirm (Install, Kategorien, manuelle Schritte: Badge, Env-Grenze für Subagents, Action-Secret, alte Skills abschalten). AGENTS.md mit Befehlen, Skill-Regeln und Ordnerkarte.
+**Nicht gebaut:** keine LICENSE (nur fürs öffentliche Plugin-Verzeichnis nötig), kein CI-Workflow für die Tests.
 
 ## 2026-12-19 — fix(skills): Widersprüche aus /doctor prompt-audit
 **Was:** sec/routine riefen `docmode` per Skill-Tool auf, das geht bei `disable-model-invocation` nicht. Jetzt lesen sie die SKILL.md direkt. Gleiche Lücke im prompt-Skill: Modes/Pipelines kommen als „Vorher tippen: /saos-skills:<name>“ in den Prompt. workmode beschreibt den Hook jetzt korrekt (nur main/force). routine gibt den update.logs-Pfad an sec weiter und nutzt `gh repo list --limit 200`. Unter routine committet sec nicht selbst (siehe decisions.md). `style` steht auch in workmode.

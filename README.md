@@ -1,2 +1,35 @@
-# skills
-saos-skills: Claude-Code-Plugin mit Prinzipien, Modes, Core, Pipelines, Ideen, Review
+# saos-skills
+
+Saos' Claude-Code-Plugin: 25 Skills in 7 Kategorien und ein `git-guard`-Hook, der Push auf main,
+Force, Merge und `git add -A` hart blockt. Status: aktiv.
+
+## Installieren
+```bash
+claude plugin marketplace add Saos-EBB/skills     # oder lokal: ~/dev/skills
+claude plugin install saos-skills@saos
+```
+Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && bash tests/git-guard.test.sh && bash tests/modes-badge.test.sh`.
+
+## Kategorien
+| Kategorie | Skills | Aufruf |
+|---|---|---|
+| principles | beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context | nur vom Modell |
+| modes | workmode, designmode, docmode, budgetmode | nur von dir (`/…`) |
+| core | commit, readmes, tdd, verify, pr | beide |
+| pipelines | ship, routine, repo-setup | nur von dir |
+| ideas | grill, brainstorm, notesort | beide |
+| prompt | prompt (+ Glossar) | nur von dir |
+| review | code-review, blast-radius, reviewsort, sec | beide |
+
+## Manuelle Schritte
+1. **Mode-Badge** in `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "<plugin-pfad>/statusline/modes-badge.sh"}`.
+   Pfad: `claude plugin list` → „Read from“. Bestehende Statusline nicht ersetzen, sondern den `add`-Teil übernehmen.
+2. **Subagent-Modell hart begrenzen** (budgetmode ist nur eine Prompt-Regel): in `~/.claude/settings.json` unter `env`
+   `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` und `"CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"`. Achtung: FORCE setzt **jeden**
+   Subagent auf dieses eine Modell, also auch Lese-Agents ([Docs](https://code.claude.com/docs/en/sub-agents.md)).
+3. **GitHub-Action** (nach `repo-setup`): pro Repo Secret `CLAUDE_CODE_OAUTH_TOKEN` anlegen (`claude setup-token`).
+4. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
+
+## Mehr
+- [AGENTS.md](AGENTS.md) für Agents · [docs/build-log.md](docs/build-log.md) · [docs/decisions.md](docs/decisions.md)
+- Herkunft und Quellen: [docs/handoff.md](docs/handoff.md), [docs/audit-2026-12.md](docs/audit-2026-12.md), alte Fassungen in [_alt/](_alt/)
