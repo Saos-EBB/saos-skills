@@ -28,7 +28,10 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
    `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` und `"CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"`. Achtung: FORCE setzt **jeden**
    Subagent auf dieses eine Modell, also auch Lese-Agents ([Docs](https://code.claude.com/docs/en/sub-agents.md)).
 3. **GitHub-Action** (nach `repo-setup`): pro Repo Secret `CLAUDE_CODE_OAUTH_TOKEN` anlegen (`claude setup-token`).
-4. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
+4. **Unbeaufsichtigte Läufe** (`/loop` mit ship/routine, nachts): in `~/.claude/settings.json`
+   `"permissions": {"denyInsteadOfPrompting": true}`. Sonst kann ein Freigabe-Dialog die Nacht blockieren.
+   Bestehende `permissions`-Keys behalten ([Settings-Referenz](https://code.claude.com/docs/en/settings-reference.md)).
+5. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
 
 ## Mehr
 - [AGENTS.md](AGENTS.md) für Agents · [docs/build-log.md](docs/build-log.md) · [docs/decisions.md](docs/decisions.md)
