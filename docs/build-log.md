@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(hooks): eval und git add -u blocken
+**Was:** `eval …` wird pauschal geblockt, weil es den eigentlichen Befehl vor dem Guard versteckt. Auch `git add -u`/`--update` (inkl. Kurz-Cluster wie `-uv`) wird geblockt, das ist genauso ungezieltes Staging wie `-A`. 8 neue Testfälle mit Gegenproben (`echo eval …`, Commit-Text) → git-guard 60/60.
+**Nicht gebaut:** keine Analyse des eval-Arguments (Blocken ist einfacher und sicherer).
+
 ## 2026-12-19 — chore(release): 1.0.0, README und AGENTS.md
 **Was:** Version 1.0.0 in plugin.json und marketplace.json. README passt auf einen Bildschirm (Install, Kategorien, manuelle Schritte: Badge, Env-Grenze für Subagents, Action-Secret, alte Skills abschalten). AGENTS.md mit Befehlen, Skill-Regeln und Ordnerkarte.
 **Nicht gebaut:** keine LICENSE (nur fürs öffentliche Plugin-Verzeichnis nötig), kein CI-Workflow für die Tests.

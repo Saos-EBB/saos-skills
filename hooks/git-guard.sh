@@ -174,9 +174,9 @@ check_git() {  # $1 = dir, Rest = Argumente nach "git"
     add)
       for a in "$@"; do
         case $a in
-          --all|-A|.|./|:/) block "git add $a — gezielt stagen: git add <dateien>" ;;
+          --all|-A|--update|-u|.|./|:/) block "git add $a — gezielt stagen: git add <dateien>" ;;
           --*) ;;
-          -*) [[ ${a:1} == *A* ]] && block "git add $a — gezielt stagen: git add <dateien>" ;;
+          -*) [[ ${a:1} == *[Au]* ]] && block "git add $a — gezielt stagen: git add <dateien>" ;;
         esac
       done ;;
     commit)
@@ -218,6 +218,7 @@ check_cmd() {  # $1 = Befehlsstring, $2 = Startverzeichnis
       git) check_git "$dir" "${toks[@]:i+1}" ;;
       gh)
         [[ ${toks[i + 1]} == pr && ${toks[i + 2]} == merge ]] && block "gh pr merge ist verboten — Merges macht nur der User" ;;
+      eval) block "eval ist verboten — versteckt Befehle vor dem Guard, Befehl direkt ausführen" ;;
       bash|sh|zsh)
         [[ ${toks[i + 1]} == -c || ${toks[i + 1]} == -lc ]] && check_cmd "${toks[i + 2]}" "$dir" ;;
     esac
