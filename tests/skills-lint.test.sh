@@ -16,9 +16,15 @@ expect() {  # expect <name> <exit> <muster> <root>
 }
 
 fixture "$T/lang" "$(printf 'x%.0s' {1..1100})"
-expect "zu lange Description" 1 "description 1100 Zeichen (max 1024)" "$T/lang"
+expect "zu lange Description" 1 "FAIL skills/core/demo/SKILL.md: description 1100 Zeichen (max 1024)" "$T/lang"
 fixture "$T/ok" "$(printf 'x%.0s' {1..1024})"
 expect "genau 1024 ist ok" 0 "1 Skills, 0 Fehler" "$T/ok"
+fixture "$T/grenze" "$(printf 'x%.0s' {1..1025})"
+expect "1025 ist zu lang" 1 "description 1025 Zeichen (max 1024)" "$T/grenze"
+fixture "$T/umlaut" "$(printf 'ä%.0s' {1..1024})"
+expect "Umlaute zählen als Zeichen, nicht Bytes" 0 "1 Skills, 0 Fehler" "$T/umlaut"
+fixture "$T/escape" "$(printf 'x%.0s' {1..1023})\\\""
+expect "escaptes Quote zählt als ein Zeichen" 0 "1 Skills, 0 Fehler" "$T/escape"
 
 echo "skills-lint.test: $pass ok, $fail fehlgeschlagen"
 ((fail == 0))
