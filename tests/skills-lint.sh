@@ -14,7 +14,12 @@ for f in skills/*/*/SKILL.md; do
   grep -qx "name: $name" <<<"$fm" || err "$f" "name ≠ Ordnername $name"
   grep -qE '^description: ".+"$' <<<"$fm" || err "$f" "description fehlt oder nicht in Anführungszeichen"
   case $cat in
-    modes|pipelines|prompt) grep -qx 'disable-model-invocation: true' <<<"$fm" || err "$f" "braucht disable-model-invocation: true" ;;
+    # ship/routine bleiben modellaufrufbar, sonst führt /loop sie nicht aus (docs/decisions.md)
+    pipelines) case $name in
+        ship|routine) grep -q '^disable-model-invocation:' <<<"$fm" && err "$f" "$name muss für /loop modellaufrufbar bleiben" ;;
+        *) grep -qx 'disable-model-invocation: true' <<<"$fm" || err "$f" "braucht disable-model-invocation: true" ;;
+      esac ;;
+    modes|prompt) grep -qx 'disable-model-invocation: true' <<<"$fm" || err "$f" "braucht disable-model-invocation: true" ;;
     principles) grep -qx 'user-invocable: false' <<<"$fm" || err "$f" "braucht user-invocable: false" ;;
     *) grep -qE '^(disable-model-invocation|user-invocable):' <<<"$fm" && err "$f" "Kategorie $cat soll Standard-Frontmatter haben" ;;
   esac

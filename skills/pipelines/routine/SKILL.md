@@ -1,7 +1,6 @@
 ---
 name: routine
-description: "Führt die tägliche Wartungsroutine über Saos' Repos aus: jeden Tag sec daily, sonntags zusätzlich update-tec und update-sync check, Ablage in update.logs. Läuft unbeaufsichtigt ohne Rückfragen. Wird mit /routine oder per Cron/Scheduled Task aufgerufen."
-disable-model-invocation: true
+description: "Führt die tägliche Wartungsroutine über Saos' Repos aus: jeden Tag sec daily, sonntags zusätzlich update-tec und update-sync check, Ablage in update.logs. Läuft unbeaufsichtigt ohne Rückfragen. Wird mit /routine, aus /loop oder per Scheduled Task aufgerufen, nicht aus einer Unterhaltung heraus."
 argument-hint: "[repo-pfade…] [--sonntag]"
 ---
 # routine

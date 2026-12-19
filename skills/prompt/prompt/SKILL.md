@@ -20,7 +20,7 @@ Der Prompt wird **ausgegeben, nicht ausgeführt**.
 4. **Ausgeben** in der festen Form aus `references/form.md`:
    Ziel · Kontext · Schritte · Grenzen (was nicht) · Fertig-wenn.
    Skills im Prompt so aufrufen: „Rufe das Skill-Tool mit `<name>` auf“. Ausnahme Modes und
-   Pipelines (nur für Saos aufrufbar): als Kontext-Zeile „Vorher tippen: `/saos-skills:<name>`“.
+   repo-setup (nur für Saos aufrufbar): als Kontext-Zeile „Vorher tippen: `/saos-skills:<name>`“.
 5. Für Claude Code als Codeblock ausgeben (kopierbar). Für Chat als normaler Text.
 
 ## Lernen

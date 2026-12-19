@@ -16,7 +16,7 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
 | principles | beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context | nur vom Modell |
 | modes | workmode, designmode, docmode, budgetmode | nur von dir (`/…`) |
 | core | commit, readmes, tdd, verify, pr | beide |
-| pipelines | ship, routine, repo-setup | nur von dir |
+| pipelines | ship, routine, repo-setup | ship/routine beide (für `/loop`), repo-setup nur von dir |
 | ideas | grill, brainstorm, notesort | beide |
 | prompt | prompt (+ Glossar) | nur von dir |
 | review | code-review, blast-radius, reviewsort, sec | beide |

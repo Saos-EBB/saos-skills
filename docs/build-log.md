@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(pipelines): ship und routine für /loop aufrufbar
+**Was:** `disable-model-invocation` bei ship und routine entfernt, weil ein `/loop` solche Skills sonst nur als Text bekommt (Docs scheduled-tasks). Die Descriptions grenzen jetzt den Aufruf ein (ship nur mit genanntem Issue, routine nicht aus einer Unterhaltung). skills-lint kennt die Ausnahme, README, AGENTS.md und der prompt-Skill sind nachgezogen.
+**Nicht gebaut:** repo-setup bleibt nur-User (soll nachts nicht laufen).
+
 ## 2026-12-19 — feat(statusline): Token-Zähler rechts (Kontext + Session-Summe)
 **Was:** Links stehen die Mode-Badges und `[Modell] Projekt`, rechts bündig (über `$COLUMNS` − 4 laut Statusline-Docs) `ctx <in>/<fenster> <%> · Σ <session>`. ctx stammt aus `context_window.*`. Σ summiert input + cache-write + output aus dem Transcript, je `message.id` einmal (dieselbe Antwort steht bis zu 4-mal drin), ohne Cache-Lesen. Inkrementell über einen Cache in `$TMPDIR`. Gegenprobe am echten Transcript: 491.715 = Referenz. Tests 9/9. `~/.claude/settings.json` zeigt jetzt auf dieses Script (vorher das alte synced workmode-badge).
 **Nicht gebaut:** keine Subagent-Tokens (eigene Transcripts), keine Kosten in $, kein jq.

@@ -17,7 +17,8 @@ Statusline-Badge in `statusline/`. Die Spec ist [docs/handoff.md](docs/handoff.m
 ## Regeln für neue oder geänderte Skills
 - `SKILL.md` ≤ 60 Zeilen (principles ≤ 30), Details in `references/` oder `playbooks/`, eine Ebene tief.
 - `description` in Anführungszeichen, Deutsch, 3. Person, was + wann, ≤ 1024 Zeichen.
-- Frontmatter: modes/pipelines/prompt → `disable-model-invocation: true`; principles → `user-invocable: false`.
+- Frontmatter: modes, prompt, repo-setup → `disable-model-invocation: true`; principles → `user-invocable: false`;
+  ship und routine ohne, sonst führt `/loop` sie nicht aus.
 - Neuer Skill → Pfad ins `skills`-Array von [.claude-plugin/plugin.json](.claude-plugin/plugin.json).
 - Andere Skills aufrufen mit „Rufe das Skill-Tool mit `<name>` auf“.
 - Jede Aussage mit Quelle (Link oder `_alt/<skill>`).

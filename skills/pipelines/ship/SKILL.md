@@ -1,7 +1,6 @@
 ---
 name: ship
-description: "Bringt ein GitHub-Issue bis zum offenen, reviewten PR: Größe schätzen, Weg wählen, bauen, verifizieren, reviewen, babysitten. Merged nie. Wird mit /ship <issue-nummer|url> aufgerufen."
-disable-model-invocation: true
+description: "Bringt ein GitHub-Issue bis zum offenen, reviewten PR: Größe schätzen, Weg wählen, bauen, verifizieren, reviewen, babysitten. Merged nie. Wird mit /ship <issue-nummer|url> aufgerufen, auch aus /loop; nie ohne genanntes Issue."
 argument-hint: "<issue-nummer|url>"
 ---
 # ship
