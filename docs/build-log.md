@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — docs(readme): Aufbau-Übersicht, Original-.skill-Pakete eingecheckt
+**Was:** README zeigt, welcher Ordner was enthält; die zwei .skill-Pakete kommen ins Repo (privat, Saos: „kann alles rein“).
+**Nicht gebaut:** kein neuer README-Text über die Übersicht hinaus, die Pakete werden nicht entpackt.
+
 ## 2026-12-19 — docs(batman): Trockenlauf-Bericht
 **Was:** batmanmode lief einmal echt gegen das Test-Repo Saos-EBB/batman-trockenlauf (Ende +10 min, max. 1 PR). Ergebnis: PR #2 offen, Bericht geschrieben, State und loop.md gelöscht, nichts gemergt, origin/main unberührt. Protokoll mit Prüfungen und Beobachtungen: `docs/batman/2026-12-19-trockenlauf.md`.
 **Nicht gebaut:** kein Fix für „Bericht als lokaler main-Commit“ (offener Punkt, Saos entscheidet).

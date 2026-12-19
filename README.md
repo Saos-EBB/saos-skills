@@ -21,6 +21,18 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
 | prompt | prompt (+ Glossar) | nur von dir |
 | review | code-review, blast-radius, reviewsort, sec | beide |
 
+## Aufbau
+| Pfad | Inhalt |
+|---|---|
+| `.claude-plugin/` | `plugin.json` (Skill-Liste) und `marketplace.json` (Marketplace `saos`) |
+| `skills/<kategorie>/<name>/SKILL.md` | die Skills, Details in `references/` und `playbooks/` daneben |
+| `hooks/git-guard.sh` | PreToolUse-Hook, blockt gefährliche git/gh-Befehle |
+| `statusline/modes-badge.sh` | Statusline mit Mode-Badges und Token-Zählern |
+| `tests/` | Lint für alle SKILL.md, Tests für Hook und Statusline |
+| `docs/` | Build-Log, Entscheidungen, Handoff, Audit, batman-Berichte |
+| `_alt/` | alte Einzel-Skills vor dem Umbau, nur zum Nachlesen |
+| `*.skill` | Original-Pakete von batmanmode und workmode, aus denen die Fassungen hier gebaut sind |
+
 ## Manuelle Schritte
 1. **Statusline** (links Mode-Badges + `[Modell]`, rechts `ctx 84k/200k 42% · Σ 1.2M`) in `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "<plugin-pfad>/statusline/modes-badge.sh"}`.
    Pfad: `claude plugin list` → „Read from“. Bestehende Statusline nicht ersetzen, sondern den `add`-Teil übernehmen.
