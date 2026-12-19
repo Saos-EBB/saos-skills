@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Prüft alle skills/*/*/SKILL.md gegen die Regeln aus docs/handoff.md. Aufruf: bash tests/skills-lint.sh
+# Prüft alle skills/*/*/SKILL.md gegen die Regeln aus docs/handoff.md.
+# Aufruf: bash tests/skills-lint.sh [plugin-root]   (Default: dieses Repo)
 set -u
-cd "$(dirname "$0")/.." || exit 1
+export LC_ALL=C.UTF-8   # ${#var} zählt Zeichen, nicht Bytes
+cd "${1:-$(dirname "$0")/..}" || exit 1
 fail=0 n=0
 err() { printf 'FAIL  %s: %s\n' "$1" "$2"; fail=$((fail + 1)); }
 
@@ -13,6 +15,8 @@ for f in skills/*/*/SKILL.md; do
   fm=$(awk 'NR==1&&$0=="---"{on=1;next} on&&$0=="---"{exit} on' "$f")
   grep -qx "name: $name" <<<"$fm" || err "$f" "name ≠ Ordnername $name"
   grep -qE '^description: ".+"$' <<<"$fm" || err "$f" "description fehlt oder nicht in Anführungszeichen"
+  desc=$(sed -n 's/^description: "\(.*\)"$/\1/p' <<<"$fm")
+  ((${#desc} <= 1024)) || err "$f" "description ${#desc} Zeichen (max 1024)"   # agentskills.io/specification
   case $cat in
     # ship/routine bleiben modellaufrufbar, sonst führt /loop sie nicht aus (docs/decisions.md)
     pipelines) case $name in
