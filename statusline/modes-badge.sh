@@ -18,6 +18,14 @@ add workmode   32 WORK     # grün
 add designmode 35 DESIGN   # lila
 add docmode    34 DOC      # blau
 add budgetmode 33 BUDGET   # gelb
+# batmanmode: State-Datei nur lesen, nie ausführen. Pro Feld nur erlaubte Zeichen behalten.
+bat=0
+if [ -f "$dir/.claude/batmanmode.state" ]; then
+  st=$(head -c 200 "$dir/.claude/batmanmode.state")
+  bis=$(printf '%s' "$st" | grep -o 'bis=[^ ]*' | head -1 | cut -d= -f2 | tr -cd '0-9:' | cut -c1-5)
+  prs=$(printf '%s' "$st" | grep -o 'prs=[^ ]*' | head -1 | cut -d= -f2 | tr -cd '0-9/' | cut -c1-7)
+  badge+="\033[1;97;40m🦇 BATMAN${bis:+ bis $bis}${prs:+ · PRs $prs}\033[0m │ "; bat=1
+fi
 left="${badge}[${model}] ${dir##*/}"
 
 # Zahl kurz: 950 → 950, 84200 → 84k, 1234567 → 1.2M
@@ -76,6 +84,6 @@ fi
 # Rechtsbündig: sichtbare Länge ohne Escape-Codes, 4 Spalten Rand laut Docs.
 plain=$(printf '%b' "$left" | sed 's/\x1b\[[0-9;]*m//g')
 width=$(( ${COLUMNS:-80} - 4 ))
-gap=$(( width - ${#plain} - ${#right} ))
+gap=$(( width - ${#plain} - bat - ${#right} ))   # 🦇 belegt 2 Spalten
 (( gap < 1 )) && gap=1
 printf '%b%*s\033[2m%s\033[0m\n' "$left" "$gap" "" "$right"

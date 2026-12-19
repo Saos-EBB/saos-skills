@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(statusline): Batman-Badge aus .claude/batmanmode.state
+**Was:** `🦇 BATMAN bis 07:00 · PRs 1/3` (weiß auf schwarz). Die State-Datei wird nur gelesen (max. 200 Bytes), nie gesourct. `bis` behält nur `0-9:`, `prs` nur `0-9/`. Ausrichtung zählt 🦇 als 2 Spalten (gemessen: 86/86). Tests 13/13, darunter Müll mit `$(…)`, der nachweislich nicht ausgeführt wird. Gebaut nach den Testfällen im Handoff, weil `workmode.skill` als Vorlage nicht auffindbar war.
+**Nicht gebaut:** der batmanmode-Skill selbst (Vorlage `batmanmode.skill` fehlt), keine weiteren State-Felder.
+
 ## 2026-12-19 — feat(pipelines): ship und routine für /loop aufrufbar
 **Was:** `disable-model-invocation` bei ship und routine entfernt, weil ein `/loop` solche Skills sonst nur als Text bekommt (Docs scheduled-tasks). Die Descriptions grenzen jetzt den Aufruf ein (ship nur mit genanntem Issue, routine nicht aus einer Unterhaltung). skills-lint kennt die Ausnahme, README, AGENTS.md und der prompt-Skill sind nachgezogen.
 **Nicht gebaut:** repo-setup bleibt nur-User (soll nachts nicht laufen).
