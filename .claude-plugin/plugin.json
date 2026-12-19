@@ -1,0 +1,18 @@
+{
+  "name": "saos-skills",
+  "version": "0.1.0",
+  "description": "Saos' Skills für Claude Code: Prinzipien, Modes, Commit/PR/TDD, Ideen, Review und Pipelines, dazu ein Git-Guard-Hook.",
+  "author": {
+    "name": "Saos-EBB",
+    "url": "https://github.com/Saos-EBB"
+  },
+  "repository": "https://github.com/Saos-EBB/skills",
+  "keywords": [
+    "skills",
+    "workflow",
+    "git-guard",
+    "review",
+    "tdd"
+  ],
+  "skills": []
+}

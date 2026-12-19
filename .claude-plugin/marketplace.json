@@ -1,0 +1,18 @@
+{
+  "name": "saos",
+  "owner": {
+    "name": "Saos-EBB",
+    "url": "https://github.com/Saos-EBB"
+  },
+  "description": "Saos' Skills als installierbares Claude-Code-Plugin.",
+  "plugins": [
+    {
+      "name": "saos-skills",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Prinzipien, Modes, Commit/PR/TDD, Ideen, Review, Pipelines und Git-Guard-Hook.",
+      "category": "engineering",
+      "keywords": ["skills", "workflow", "git-guard"]
+    }
+  ]
+}
