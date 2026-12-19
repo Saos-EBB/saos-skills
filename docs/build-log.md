@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(ideas): grill mit Decision-Log, brainstorm, notesort
+**Was:** `grill` bleibt so hart wie `_alt/grill` (Taktiken in `references/angriff.md`) und schreibt jetzt laufend `docs/decisions.md` (`Datum | Entscheidung | Grund | Quelle`, neu oben, nie löschen, Änderung = neue Zeile mit Verweis, nach BMAD `.decision-log`) und `docs/glossary.md` (Pocock grill-with-docs). `brainstorm` liest decisions.md zuerst, macht 3 echt verschiedene Varianten mit Aufwand, hält die Wahl fest und übergibt an grill. `notesort` leitet die Kategorien aus dem Inhalt ab statt aus der Kunde P.-Liste.
+**Nicht gebaut:** keine ADR-Dateien pro Entscheidung (eine Tabelle reicht), kein GLOSSARY-MAP für Multi-Context-Repos.
+
 ## 2026-12-19 — feat(core): commit, readmes, tdd, verify, pr
 **Was:** `commit` triggert nur noch auf /commit und „commite“, schreibt keinen README-Changelog mehr und staged gezielt mit Diff-Vorschau. `readmes` hat die korrigierte AGENTS.md-Regel (nativ ohne CLAUDE.md, sonst `@AGENTS.md`, laut Memory-Docs). Neu sind `tdd` (red → green → refactor, ein Verhalten pro Zyklus), `verify` (Tests/Build/Lint + echt ausführen, stützt sich auf `beleg`) und `pr` (Tan-Format, unter 40 Zeilen, merged nie).
 **Nicht gebaut:** keine Seam-Bestätigung als Pflicht-Rückfrage in `tdd` (nur bei Unklarheit), kein PR-Template-File im Repo.

@@ -29,6 +29,9 @@
     "./skills/core/readmes",
     "./skills/core/tdd",
     "./skills/core/verify",
-    "./skills/core/pr"
+    "./skills/core/pr",
+    "./skills/ideas/grill",
+    "./skills/ideas/brainstorm",
+    "./skills/ideas/notesort"
   ]
 }
