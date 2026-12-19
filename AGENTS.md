@@ -2,7 +2,7 @@
 
 ## Zweck
 Claude-Code-Plugin `saos-skills` (Marketplace `saos`): Skills in `skills/<kategorie>/<name>/`, Hook in `hooks/`,
-Statusline-Badge in `statusline/`. Die Spec ist [docs/handoff.md](docs/handoff.md).
+Statusline-Badge in `statusline/`. Entscheidungen stehen in [docs/decisions.md](docs/decisions.md).
 
 ## Befehle
 | Zweck | Befehl |
@@ -29,7 +29,7 @@ Statusline-Badge in `statusline/`. Die Spec ist [docs/handoff.md](docs/handoff.m
 - [hooks/](hooks/) – `git-guard.sh` (PreToolUse/Bash, Exit 2 blockt), `hooks.json`
 - [statusline/](statusline/) – `modes-badge.sh`
 - [tests/](tests/) – Shell-Tests ohne Abhängigkeiten
-- [docs/](docs/) – Build-Log, Decision-Log, Handoff, Audit
+- [docs/](docs/) – Build-Log, Decision-Log, Audit, batman-Bericht
 - [_alt/](_alt/) – die 14 alten Skills, nur Quelle, nicht registriert
 
 ## Git

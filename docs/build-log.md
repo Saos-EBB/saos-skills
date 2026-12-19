@@ -1,6 +1,6 @@
 # Build-Log
 
-Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.md)
+Hintergrund: [audit-2026-12.md](audit-2026-12.md) · Entscheidungen: [decisions.md](decisions.md)
 
 ## Phasen
 - [x] 1 Gerüst — Tests grün (git-guard 52/52, skills-lint 0 Fehler), lokal installiert als `saos-skills@saos`, `/doctor prompt-audit` ohne Fehler
@@ -11,6 +11,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 - [x] 6 Test + Abschluss — skills-lint 25/0, git-guard 52/52, modes-badge 5/5 (skills-lint.test 5/5 liegt in PR #2), alle SKILL.md ≤ 52 Zeilen (principles ≤ 29), `/doctor prompt-audit skills/` → Funde gefixt bzw. begründet offen, repo-setup → JoBBoT PR #6, ship-Probelauf → PR #2
 
 ---
+
+## 2026-12-19 — chore: Links auf das öffentliche Repo saos-skills
+**Was:** `plugin.json`, die Marketplace-Vorlage in repo-setup und die Doku-Links zeigen auf `Saos-EBB/saos-skills`. Die interne Spec `docs/handoff.md` und die Original-`.skill`-Pakete sind in der Public-Fassung nicht enthalten, die Links darauf sind raus.
+**Nicht gebaut:** Quellenangaben wie „Vorlage batmanmode.skill“ bleiben stehen (Herkunft, kein Link).
 
 ## 2026-12-19 — docs(readme): Aufbau-Übersicht, Original-.skill-Pakete eingecheckt
 **Was:** README zeigt, welcher Ordner was enthält; die zwei .skill-Pakete kommen ins Repo (privat, Saos: „kann alles rein“).

@@ -8,7 +8,7 @@ Plugin `saos-skills` mit dem Hook `git-guard` aktiv.
 {
   "extraKnownMarketplaces": {
     "saos": {
-      "source": { "source": "github", "repo": "Saos-EBB/skills" }
+      "source": { "source": "github", "repo": "Saos-EBB/saos-skills" }
     }
   },
   "enabledPlugins": {
