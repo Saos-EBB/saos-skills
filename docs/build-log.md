@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(prompt): Glossar um jz, nen, ne/nö, OOP, „check ob neu“
+**Was:** Fünf neue Kurzwörter von Saos. Bei „OOP“ sind Go-Lösungen ausgeschlossen. „check ob neu“ bedeutet: Infos älter als 4 Monate online prüfen und das Stand-Datum nennen. „ne/nö“ am Satzanfang verwirft den vorigen Vorschlag.
+**Nicht gebaut:** keine Sonderlogik im prompt-Skill, das Glossar greift über die bestehende Regel.
+
 ## 2026-12-19 — feat(hooks): eval und git add -u blocken
 **Was:** `eval …` wird pauschal geblockt, weil es den eigentlichen Befehl vor dem Guard versteckt. Auch `git add -u`/`--update` (inkl. Kurz-Cluster wie `-uv`) wird geblockt, das ist genauso ungezieltes Staging wie `-A`. 8 neue Testfälle mit Gegenproben (`echo eval …`, Commit-Text) → git-guard 60/60.
 **Nicht gebaut:** keine Analyse des eval-Arguments (Blocken ist einfacher und sicherer).
