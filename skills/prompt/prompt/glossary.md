@@ -10,6 +10,7 @@ Saos' Kurzwörter → was gemeint ist. Neue Zeilen alphabetisch. Quelle steht in
 | Doku mit | `docs/` im selben Commit nachziehen (`_alt/workmode` Regel 3) | „bau X, Doku mit“ |
 | fass die Doku zusammen | `docs/overview.md` aktualisieren, Skill `docmode` (`_alt/docmode`) | — |
 | grill / grill mich | Skill `grill`: eine Frage nach der anderen, mit Empfehlung (`_alt/grill`) | „grill das Konzept“ |
+| gute Nacht / batman | Mode `batmanmode` starten: Kontext-Zeile „Vorher tippen: `/saos-skills:batmanmode`“, Grenzen (Ende, max. PRs, Repos) als Annahmen vorschlagen (Saos, 19.12.) | „gute Nacht, übernimm skills“ |
 | jz | jetzt (Saos, 19.12.) | „jz testen“ |
 | kein Push | nicht pushen; nur Feature-Branch, wenn ausdrücklich erlaubt, nie main (Hook `git-guard`) | „fix das, kein Push“ |
 | lazy / simpel / yagni | Prinzip `yagni-leiter`: kleinste vollständige Änderung (`_alt/workmode`) | „mach's lazy“ |

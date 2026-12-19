@@ -25,6 +25,7 @@
     "./skills/modes/designmode",
     "./skills/modes/docmode",
     "./skills/modes/budgetmode",
+    "./skills/modes/batmanmode",
     "./skills/core/commit",
     "./skills/core/readmes",
     "./skills/core/tdd",

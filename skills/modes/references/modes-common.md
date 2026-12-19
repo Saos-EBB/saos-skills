@@ -1,6 +1,6 @@
 # Gemeinsame Mode-Regeln
 
-Gilt für workmode, designmode, docmode, budgetmode. Quelle: `_alt/workmode`, `_alt/designmode`, `_alt/docmode`.
+Gilt für workmode, designmode, docmode, budgetmode, batmanmode. Quelle: `_alt/workmode`, `_alt/designmode`, `_alt/docmode`.
 
 ## Schalter
 | Sagt der User | Tu das | Melde |
@@ -24,7 +24,8 @@ Modes stapeln sich, jeder hat seine eigene State-Datei. Wer welche Datei schreib
 - designmode → `docs/design.md`
 - docmode → `docs/overview.md` (verlinkt die anderen, schreibt sie nicht ab)
 - budgetmode → schreibt keine Doku
+- batmanmode → `docs/batman/YYYY-MM-DD.md` (Morgenbericht); State-Datei mit Inhalt `bis=HH:MM prs=n/m`
 
 ## Badge
 `statusline/modes-badge.sh` im Plugin zeigt aktive Modes farbig vor dem Modellnamen: workmode grün,
-designmode lila, docmode blau, budgetmode gelb. Rechts: Kontext-Tokens und Session-Summe Σ. Einrichtung: README des Plugins, Abschnitt „Manuelle Schritte“.
+designmode lila, docmode blau, budgetmode gelb, batmanmode `🦇 BATMAN bis 07:00 · PRs 1/3` gelb auf schwarz. Rechts: Kontext-Tokens und Session-Summe Σ. Einrichtung: README des Plugins, Abschnitt „Manuelle Schritte“.

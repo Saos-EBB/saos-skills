@@ -25,7 +25,7 @@ Statusline-Badge in `statusline/`. Die Spec ist [docs/handoff.md](docs/handoff.m
 - Gemeinsame Mode-Regeln stehen in [skills/modes/references/modes-common.md](skills/modes/references/modes-common.md).
 
 ## Ordnerkarte
-- [skills/](skills/) – 7 Kategorien, 25 Skills
+- [skills/](skills/) – 7 Kategorien, 26 Skills
 - [hooks/](hooks/) – `git-guard.sh` (PreToolUse/Bash, Exit 2 blockt), `hooks.json`
 - [statusline/](statusline/) – `modes-badge.sh`
 - [tests/](tests/) – Shell-Tests ohne Abhängigkeiten

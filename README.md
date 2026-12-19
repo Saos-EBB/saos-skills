@@ -1,6 +1,6 @@
 # saos-skills
 
-Saos' Claude-Code-Plugin: 25 Skills in 7 Kategorien und ein `git-guard`-Hook, der Push auf main,
+Saos' Claude-Code-Plugin: 26 Skills in 7 Kategorien und ein `git-guard`-Hook, der Push auf main,
 Force, Merge und `git add -A` hart blockt. Status: aktiv.
 
 ## Installieren
@@ -14,7 +14,7 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
 | Kategorie | Skills | Aufruf |
 |---|---|---|
 | principles | beleg, yagni-leiter, fix-root-causes, encode-lessons, lean-context | nur vom Modell |
-| modes | workmode, designmode, docmode, budgetmode | nur von dir (`/…`) |
+| modes | workmode, designmode, docmode, budgetmode, batmanmode | nur von dir (`/…`) |
 | core | commit, readmes, tdd, verify, pr | beide |
 | pipelines | ship, routine, repo-setup | ship/routine beide (für `/loop`), repo-setup nur von dir |
 | ideas | grill, brainstorm, notesort | beide |
@@ -28,10 +28,12 @@ Skills heißen dann `/saos-skills:<name>`. Tests: `bash tests/skills-lint.sh && 
    `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` und `"CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"`. Achtung: FORCE setzt **jeden**
    Subagent auf dieses eine Modell, also auch Lese-Agents ([Docs](https://code.claude.com/docs/en/sub-agents.md)).
 3. **GitHub-Action** (nach `repo-setup`): pro Repo Secret `CLAUDE_CODE_OAUTH_TOKEN` anlegen (`claude setup-token`).
-4. **Unbeaufsichtigte Läufe** (`/loop` mit ship/routine, nachts): in `~/.claude/settings.json`
+4. **batmanmode** (Nacht): `cp <plugin-pfad>/skills/modes/batmanmode/scripts/batman ~/.local/bin/ && chmod +x ~/.local/bin/batman`.
+   Start im Repo mit `batman`, dann `/saos-skills:batmanmode`, dann `/loop`.
+5. **Unbeaufsichtigte Läufe** (`/loop` mit ship/routine, nachts): in `~/.claude/settings.json`
    `"permissions": {"denyInsteadOfPrompting": true}`. Sonst kann ein Freigabe-Dialog die Nacht blockieren.
    Bestehende `permissions`-Keys behalten ([Settings-Referenz](https://code.claude.com/docs/en/settings-reference.md)).
-5. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
+6. **Alte Einzel-Skills** (synced: workmode, commit, subwatcher …) abschalten, sonst gibt es beide Fassungen.
 
 ## Mehr
 - [AGENTS.md](AGENTS.md) für Agents · [docs/build-log.md](docs/build-log.md) · [docs/decisions.md](docs/decisions.md)

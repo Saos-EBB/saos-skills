@@ -9,7 +9,7 @@ input=$(cat)
 field() { printf '%s' "$input" | grep -o "\"$1\": *\"[^\"]*\"" | head -1 | cut -d'"' -f4; }
 num() { printf '%s' "$input" | grep -o "\"$1\": *[0-9]*" | head -1 | grep -o '[0-9]*$'; }
 
-dir=$(field project_dir); [ -z "$dir" ] && dir=$(field cwd)
+dir=$(field project_dir); [ -z "$dir" ] && dir=$(field current_dir); [ -z "$dir" ] && dir=$(field cwd)
 model=$(field display_name)
 
 badge=""
@@ -18,13 +18,13 @@ add workmode   32 WORK     # grün
 add designmode 35 DESIGN   # lila
 add docmode    34 DOC      # blau
 add budgetmode 33 BUDGET   # gelb
-# batmanmode: State-Datei nur lesen, nie ausführen. Pro Feld nur erlaubte Zeichen behalten.
+# batmanmode (gelb auf schwarz, Vorlage workmode.skill): State-Datei nur lesen, nie ausführen. Pro Feld nur erlaubte Zeichen behalten.
 bat=0
 if [ -f "$dir/.claude/batmanmode.state" ]; then
   st=$(head -c 200 "$dir/.claude/batmanmode.state")
   bis=$(printf '%s' "$st" | grep -o 'bis=[^ ]*' | head -1 | cut -d= -f2 | tr -cd '0-9:' | cut -c1-5)
   prs=$(printf '%s' "$st" | grep -o 'prs=[^ ]*' | head -1 | cut -d= -f2 | tr -cd '0-9/' | cut -c1-7)
-  badge+="\033[1;97;40m🦇 BATMAN${bis:+ bis $bis}${prs:+ · PRs $prs}\033[0m │ "; bat=1
+  badge+="\033[1;33;40m🦇 BATMAN${bis:+ bis $bis}${prs:+ · PRs $prs}\033[0m │ "; bat=1
 fi
 left="${badge}[${model}] ${dir##*/}"
 

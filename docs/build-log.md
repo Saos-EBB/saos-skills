@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — feat(modes): batmanmode als 5. Mode
+**Was:** Aus Saos' Vorlage `batmanmode.skill`: Vorflug mit einmal bestätigten Grenzen, State `bis=… prs=n/m`, Nachtrunde als `.claude/loop.md` für ein nacktes `/loop`, Morgenbericht nach `docs/batman/`. Angepasst: Schalter über modes-common, Skills als `saos-skills:ship`/`routine`. `nacht.md` ist eigenständig (Berichtsformat + Modellregel stehen drin), weil Modes wie batmanmode/budgetmode im Loop nicht aufrufbar sind. `scripts/batman` (systemd-inhibit + auto mode) übernommen. Badge jetzt in Saos' Farben (gelb auf schwarz, Fallback `current_dir` aus `workmode.skill`). Glossar „gute Nacht / batman“, README-Schritt für das Script.
+**Nicht gebaut:** kein Cloud-Task, keine Überwachung fremder Sessions, `denyInsteadOfPrompting` nicht gesetzt.
+
 ## 2026-12-19 — docs(readme): denyInsteadOfPrompting als manueller Schritt
 **Was:** Für `/loop`-Läufe ohne Aufsicht. Das Setting ist in der Settings-Referenz belegt (`permissions.denyInsteadOfPrompting`, User-Scope). Es wurde bewusst nicht gesetzt.
 **Nicht gebaut:** die Zeile zu `scripts/batman` → `~/.local/bin` (Skript fehlt noch).

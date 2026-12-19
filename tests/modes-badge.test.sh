@@ -22,12 +22,12 @@ check "Fallback auf cwd ohne project_dir" "${E}[1;34m● DOC${E}[0m │ [Opus 5.
 # --- batmanmode
 rm -f "$T/p/.claude/docmode.state"
 printf 'bis=07:00 prs=1/3\n' > "$T/p/.claude/batmanmode.state"
-check "batman bis + PRs" "${E}[1;97;40m🦇 BATMAN bis 07:00 · PRs 1/3${E}[0m │ [Opus 5.5] p"
+check "batman bis + PRs" "${E}[1;33;40m🦇 BATMAN bis 07:00 · PRs 1/3${E}[0m │ [Opus 5.5] p"
 printf 'prs=0/3; rm -rf $(touch %s/PWNED)\n' "$T" > "$T/p/.claude/batmanmode.state"
-check "Müll in der State-Datei wird gefiltert" "${E}[1;97;40m🦇 BATMAN · PRs 0/3${E}[0m │ [Opus 5.5] p"
+check "Müll in der State-Datei wird gefiltert" "${E}[1;33;40m🦇 BATMAN · PRs 0/3${E}[0m │ [Opus 5.5] p"
 if [[ -e $T/PWNED ]]; then fail=$((fail + 1)); echo "FAIL State-Datei wurde ausgeführt"; else pass=$((pass + 1)); fi
 printf 'bis=07:00 prs=1/3\n' > "$T/p/.claude/batmanmode.state"; touch "$T/p/.claude/workmode.state"
-check "batman + workmode gleichzeitig" "${E}[1;32m● WORK${E}[0m │ ${E}[1;97;40m🦇 BATMAN bis 07:00 · PRs 1/3${E}[0m │ [Opus 5.5] p"
+check "batman + workmode gleichzeitig" "${E}[1;32m● WORK${E}[0m │ ${E}[1;33;40m🦇 BATMAN bis 07:00 · PRs 1/3${E}[0m │ [Opus 5.5] p"
 rm -f "$T/p/.claude/batmanmode.state" "$T/p/.claude/workmode.state"; touch "$T/p/.claude/docmode.state"
 
 # --- rechts: ctx + Σ, rechtsbündig

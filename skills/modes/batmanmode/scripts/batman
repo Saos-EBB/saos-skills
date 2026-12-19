@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Startet Claude Code für die Nacht: Laptop schläft nicht ein, auto mode an.
+# Einmalig: cp <plugin>/skills/modes/batmanmode/scripts/batman ~/.local/bin/ && chmod +x ~/.local/bin/batman
+# Dann im Repo: batman   → in der Session /saos-skills:batmanmode tippen.
+# Quelle: _alt-Vorlage batmanmode.skill (Saos, 19.12.); systemd-inhibit: man systemd-inhibit
+exec systemd-inhibit --what=sleep:idle:handle-lid-switch --why=batmanmode \
+  claude --permission-mode auto "$@"
