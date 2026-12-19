@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — docs(batman): Trockenlauf-Bericht
+**Was:** batmanmode lief einmal echt gegen das Test-Repo Saos-EBB/batman-trockenlauf (Ende +10 min, max. 1 PR). Ergebnis: PR #2 offen, Bericht geschrieben, State und loop.md gelöscht, nichts gemergt, origin/main unberührt. Protokoll mit Prüfungen und Beobachtungen: `docs/batman/2026-12-19-trockenlauf.md`.
+**Nicht gebaut:** kein Fix für „Bericht als lokaler main-Commit“ (offener Punkt, Saos entscheidet).
+
 ## 2026-12-19 — feat(modes): batmanmode als 5. Mode
 **Was:** Aus Saos' Vorlage `batmanmode.skill`: Vorflug mit einmal bestätigten Grenzen, State `bis=… prs=n/m`, Nachtrunde als `.claude/loop.md` für ein nacktes `/loop`, Morgenbericht nach `docs/batman/`. Angepasst: Schalter über modes-common, Skills als `saos-skills:ship`/`routine`. `nacht.md` ist eigenständig (Berichtsformat + Modellregel stehen drin), weil Modes wie batmanmode/budgetmode im Loop nicht aufrufbar sind. `scripts/batman` (systemd-inhibit + auto mode) übernommen. Badge jetzt in Saos' Farben (gelb auf schwarz, Fallback `current_dir` aus `workmode.skill`). Glossar „gute Nacht / batman“, README-Schritt für das Script.
 **Nicht gebaut:** kein Cloud-Task, keine Überwachung fremder Sessions, `denyInsteadOfPrompting` nicht gesetzt.
