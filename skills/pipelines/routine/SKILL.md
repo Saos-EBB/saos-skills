@@ -15,7 +15,7 @@ Ein Playbook für alles: `playbooks/routine.md`. Hier nur die Regeln, die für j
 
 ## Welche Repos
 Pfade aus dem Argument. Ohne Argument: alle Git-Repos direkt unter `~/dev`, die nicht archiviert
-sind und in den letzten 180 Tagen gepusht wurden (`gh repo list --json name,isArchived,pushedAt`),
+sind und in den letzten 180 Tagen gepusht wurden (`gh repo list --limit 200 --json name,isArchived,pushedAt`),
 ohne `update.logs` selbst und ohne Ordner mit `_` am Anfang.
 
 ## Welcher Tag

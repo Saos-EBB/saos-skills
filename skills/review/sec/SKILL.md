@@ -28,10 +28,12 @@ argument-hint: "scan|news|daily [nofix]"
 Manifeste, Lockfiles, Dockerfiles, Runtimes, CI-Actions. Exakte Versionen aus Lockfiles, inkl. transitiv.
 
 ## Report
-Format und Übersicht: `references/report.md`. Übersicht in update.logs: Rufe das Skill-Tool mit
-`docmode` auf (`once`), sonst Fallback-Format aus dem Report-Reference.
+Format und Übersicht: `references/report.md`. Übersicht in update.logs:
+Lies `${CLAUDE_PLUGIN_ROOT}/skills/modes/docmode/SKILL.md` und wende dessen Regeln auf diese eine Datei an (docmode ist nur für Saos aufrufbar). Sonst Fallback-Format aus dem Report-Reference.
 
-## Unbeaufsichtigt (Cron/Cloud, z. B. über `routine`)
+## Unbeaufsichtigt (Cron/Cloud)
+Unter `routine`: update.logs nicht selbst committen, das macht routine in einem Commit.
+
 Keine Rückfragen: beste Annahme treffen, oben im Report nennen. fix + PR auch unbeaufsichtigt,
 mergen nur Saos. Mehrere Repos: pro Repo eine Datei, am Ende ein Commit nur mit diesen Dateien.
 

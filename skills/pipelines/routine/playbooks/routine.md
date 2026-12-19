@@ -4,15 +4,16 @@ Quellen: `_alt/sec`, `_alt/update-tec`, `_alt/update-sync`. Ort von update.logs:
 sonst `~/dev/update.logs`, sonst `../update.logs`. Nicht gefunden → alles nur im Chat ausgeben.
 
 ## Täglich, pro Repo
-1. Rufe das Skill-Tool mit `sec` auf, Argument `daily`. Der Skill legt `update.logs/YYYY-MM-DD/<repo>.md`
-   an, fixt sicher Fixbares auf `sec/YYYY-MM-DD` und öffnet den PR.
+1. Rufe das Skill-Tool mit `sec` auf, Argument `daily`, und gib mit: den gefundenen update.logs-Pfad und
+   „update.logs nicht committen, das macht routine“. sec legt `update.logs/YYYY-MM-DD/<repo>.md` an,
+   fixt sicher Fixbares auf `sec/YYYY-MM-DD` und öffnet den PR.
 
 ## Sonntags zusätzlich, pro Repo
 2. **update-tec** (Report + „jetzt“-Updates), siehe unten → `update.logs/YYYY-MM-DD/<repo>-update-tec.md`
 3. **update-sync check**, nur wenn das Repo eine `facts.md` hat → `update.logs/YYYY-MM-DD/<repo>-update-sync.md`
 
 ## Übersicht
-`update.logs/docs/overview.md`: Rufe das Skill-Tool mit `docmode` auf (`once`) für diese Datei:
+`update.logs/docs/overview.md`: Lies `${CLAUDE_PLUGIN_ROOT}/skills/modes/docmode/SKILL.md` und wende dessen Regeln auf diese eine Datei an (docmode ist nur für Saos aufrufbar):
 neuester Tag oben, pro Repo eine Zeile mit 🔴/🟠/🟡 (sec), „n jetzt · n planen“ (update-tec),
 „n Abweichungen“ (update-sync), Link auf die Tagesdatei. Einträge älter als 30 Tage raus.
 

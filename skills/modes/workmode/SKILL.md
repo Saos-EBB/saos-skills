@@ -23,10 +23,11 @@ Ein Step = eine abgeschlossene, testbare Einheit. Vorher die Steps als Liste ans
 4. `git status` → **gezielt** `git add <dateien>` → `git commit`
 5. `✅ Step N/X committed: "<message>"` → was als nächstes kommt
 
-- Commit-Format: `<type>(<scope>): <was>`, Types `feat | fix | refactor | docs | test | chore`.
+- Commit-Format: `<type>(<scope>): <was>`, Types `feat | fix | refactor | docs | test | chore | style`.
   Löschen ist `refactor` oder `chore`.
 - Nie `git add -A`, `git add .`, `git commit -a`: fremde WIP-Änderungen landen sonst im Commit.
-- **Kein `git push`**, auch am Ende nicht. Der Hook `git-guard` setzt das durch.
+- **Kein `git push`**, auch am Ende nicht. Der Hook `git-guard` blockt nur main/master und force,
+  einen Feature-Branch-Push verhindert nur diese Regel.
 - Step N+1 erst nach Commit von N. Kein leerer Commit.
 - Working Tree beim Start dreckig → melden und fragen, nicht mitcommiten.
 - Fehler → stoppen, zeigen. Rufe das Skill-Tool mit `fix-root-causes` auf, bevor gefixt wird.

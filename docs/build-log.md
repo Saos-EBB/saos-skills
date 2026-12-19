@@ -12,6 +12,10 @@ Spec: [handoff.md](handoff.md) · Hintergrund: [audit-2026-12.md](audit-2026-12.
 
 ---
 
+## 2026-12-19 — fix(skills): Widersprüche aus /doctor prompt-audit
+**Was:** sec/routine riefen `docmode` per Skill-Tool auf, das geht bei `disable-model-invocation` nicht. Jetzt lesen sie die SKILL.md direkt. Gleiche Lücke im prompt-Skill: Modes/Pipelines kommen als „Vorher tippen: /saos-skills:<name>“ in den Prompt. workmode beschreibt den Hook jetzt korrekt (nur main/force). routine gibt den update.logs-Pfad an sec weiter und nutzt `gh repo list --limit 200`. Unter routine committet sec nicht selbst (siehe decisions.md). `style` steht auch in workmode.
+**Nicht gebaut:** Modell-IDs in budgetmode und die Pflichtsektion „Schritte“ im prompt bleiben, beide verlangt die Spec.
+
 ## 2026-12-19 — fix(repo-setup): Public-Check vor Agent-Dateien (Phase 6.1 auf JoBBoT)
 **Was:** repo-setup lief auf JoBBoT → [PR #6](https://github.com/Saos-EBB/JoBBoT/pull/6) mit issue-tracker.md, 4 Labels, feature-map.md und claude.yml. Dabei kam ein Konflikt hoch: JoBBoT ist public, und AGENTS.md/CLAUDE.md/.claude/ sind dort seit 29c0f80 bewusst gitignored. Saos entschied „nur öffentlich-taugliche Teile“. AGENTS.md und `verify-jobbot` liegen nur lokal. Die Lektion steht jetzt in repo-setup (encode-lessons Stufe 1) und in `docs/decisions.md`.
 **Nicht gebaut:** keinen automatischen Public-Modus ohne Rückfrage, die README von JoBBoT wurde nicht umgebaut (777 Zeilen, kuratiert).
